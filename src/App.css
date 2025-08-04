@@ -1,0 +1,12 @@
+@font-face {
+    font-family: "BebasNeue";
+    src: url(./fonts/BebasNeue-Regular.ttf);
+}
+
+.alto{
+    height: 254px;
+}
+
+.marca{
+    font-family: "BebasNeue";
+}
