@@ -3,9 +3,14 @@ import "bootstrap/dist/css/bootstrap.min.css"
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';    
 import Form from './components/Form'
 import Productos from './components/Productos'
-import Nav from './components/Nav';
+import Nav from './pages/Nav';
+import Footer from './pages/Footer';
 import {useState } from 'react';
 import Table from './components/Table';
+import { BrowserRouter, Routes } from 'react-router';
+import Home from './pages/Home';
+import { Route } from 'react-router';
+import Login from './pages/Login';
 
 function App() {
   const [datos, setDatos] = useState([])
@@ -58,12 +63,23 @@ function App() {
       setDatos(nuevosDatos)
     }
 
-  return <div>
-    <Nav></Nav>
-    <Form inputTitulo={inputTitulo} inputDescripcion={inputDescripcion} extraerTitulo={extraerTitulo} extraerDescripcion={extraerDescripcion} handleAgregar={handleAgregar} handleImagenChange={handleImagenChange} validacion={validacion}></Form>
-    <Table datos={datos} setDatos={setDatos} inputTitulo={inputTitulo} inputDescripcion={inputDescripcion} extraerTitulo={extraerTitulo} extraerDescripcion={extraerDescripcion} inputImagen={inputImagen} handleImagenChange={handleImagenChange} setInputDescripcion={setInputDescripcion} setInputTitulo={setInputTitulo} setInputImagen={setInputImagen} valiacionModal={validacion} handleDelete={handleDelete}></Table>
-    <Productos datos={datos}></Productos>
-  </div>
+  return (
+    <>
+      <BrowserRouter>
+          <Nav></Nav>
+          <main>
+            <Routes>
+              <Route path='/' element={<Home></Home>}></Route>
+              <Route path='/login' element={<Login></Login>}></Route>
+              <Route path='/cargarProductos' element={<Form inputTitulo={inputTitulo} inputDescripcion={inputDescripcion} extraerTitulo={extraerTitulo} extraerDescripcion={extraerDescripcion} handleAgregar={handleAgregar} handleImagenChange={handleImagenChange} validacion={validacion} ></Form>}></Route>
+              <Route path='/editarProductos' element={<Table datos={datos} setDatos={setDatos} inputTitulo={inputTitulo} inputDescripcion={inputDescripcion} extraerTitulo={extraerTitulo} extraerDescripcion={extraerDescripcion} inputImagen={inputImagen} handleImagenChange={handleImagenChange} setInputDescripcion={setInputDescripcion} setInputTitulo={setInputTitulo} setInputImagen={setInputImagen} valiacionModal={validacion} handleDelete={handleDelete} ></Table>}></Route>
+              <Route path='/verProductos' element={<Productos datos={datos} ></Productos>} ></Route>
+            </Routes>
+          </main>
+          <Footer></Footer>
+      </BrowserRouter>
+  </>
+  )
 }
 
 export default App
